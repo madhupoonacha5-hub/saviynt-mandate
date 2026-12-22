@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Firefighting to Prevention | Madhu Poonacha</title>
+<style>
+:root{--bg:#060a16;--panel:#0f1830;--line:#25345c;--ink:#eef3ff;--mut:#9fb0d6;--amb:#ffc24b;--teal:#35e0c2;--red:#ff6b7d;--vio:#9d8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#view{flex:1;position:relative;min-height:0}
+#stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform-origin:center;overflow:hidden;border-radius:14px;background:radial-gradient(900px 500px at 85% -10%,#1d2a5c 0,transparent 60%),radial-gradient(700px 500px at -10% 110%,#0d3b45 0,transparent 60%),#0a1022}
+.slide{position:absolute;inset:0;padding:34px 56px 0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.slide.on{opacity:1;visibility:visible}
+.k{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-size:58px;line-height:1.08;letter-spacing:-1px}
+h2{font-size:34px;margin:6px 0 20px;letter-spacing:-.4px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.c{background:linear-gradient(160deg,#15213f,#0e1730);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.c h3{font-size:19px;margin-bottom:6px}.c p,.c li{font-size:15.5px;color:var(--mut);line-height:1.45}
+.c ul{padding-left:18px}
+.big{font-size:38px;font-weight:800;color:var(--amb);line-height:1.1}
+.on .c,.on .step{animation:up .6s both}
+.on .grid>:nth-child(2){animation-delay:.08s}.on .grid>:nth-child(3){animation-delay:.16s}.on .grid>:nth-child(4){animation-delay:.24s}.on .grid>:nth-child(n+5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.flow{display:flex;align-items:stretch;gap:8px}.step{flex:1;background:#111c38;border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.step b{display:block;font-size:19px;margin-bottom:6px}.step span{font-size:14.5px;color:var(--mut);line-height:1.4;display:block}
+.arr{align-self:center;color:var(--teal);font-size:22px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+.r{color:var(--red)}.a{color:var(--amb)}.t{color:var(--teal)}.v{color:var(--vio)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+.bar{height:9px;border-radius:9px;background:#1c294c;overflow:hidden}.bar i{display:block;height:100%}
+/* torch */
+#torch{position:absolute;border-radius:16px;pointer-events:none;border:2px solid var(--amb);box-shadow:0 0 0 2000px rgba(2,5,14,.6),0 0 34px 6px rgba(255,194,75,.55),inset 0 0 30px rgba(255,194,75,.18);transition:all .9s cubic-bezier(.65,0,.25,1);opacity:0;z-index:5}
+#torch.on{opacity:1}
+#pin{position:absolute;left:-16px;top:-16px;width:34px;height:34px;border-radius:50%;background:var(--amb);color:#1a1200;font-weight:800;display:grid;place-items:center;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,194,75,.8)}100%{box-shadow:0 0 0 18px rgba(255,194,75,0)}}
+#cap{position:absolute;left:24px;right:24px;bottom:18px;height:108px;z-index:6;display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center;padding:12px 26px;background:rgba(8,13,30,.96);border:1px solid var(--line);border-radius:16px}
+#cap small{display:block;font-size:12px;letter-spacing:3px;font-weight:800;margin-bottom:4px}
+#cap div div{font-size:18px;line-height:1.35}
+#see small{color:var(--amb)}#say small{color:var(--teal)}
+#mcap{display:none;padding:12px 16px;font-size:16px;line-height:1.45;border-top:1px solid var(--line);min-height:170px}
+#mcap b{display:block;font-size:11px;letter-spacing:2px;margin-top:6px}
+#ctl{display:flex;gap:8px;align-items:center;padding:8px 12px;flex-wrap:wrap;justify-content:center}
+button,select{background:#14203f;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--amb)}
+#dots{display:flex;gap:5px}#dots button{width:13px;height:13px;padding:0;border-radius:50%}#dots button.on{background:var(--amb)}
+#prog{height:4px;background:#14203f}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amb))}
+@media (orientation:portrait) and (max-width:800px){#mcap{display:block}#cap{display:none}#view{flex:none;height:56.25vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"><div id="prog"><i></i></div><div id="view"><div id="stage"></div></div><div id="mcap"></div>
+<div id="ctl"><button id="prev" aria-label="Previous">◀</button><button id="play">❚❚ Pause</button><button id="next" aria-label="Next">▶</button>
+<select id="spd" aria-label="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.3">1.3×</option><option value="1.7">1.7×</option></select>
+<button id="voice">🔇 Voice off</button><button id="torchbtn">🔦 Torch on</button><button id="full">⛶ Full screen</button><div id="dots"></div></div></div>
+<script>
+const card=(t,b,id,x='')=>`<div class="c" ${id?`data-t="${id}"`:''} ${x}><h3>${t}</h3>${b}</div>`;
+const S=[
+{k:'Saviynt · Director, Support Account Management',h:'',body:`<div style="margin-top:56px"><h1 data-t="a">From firefighting<br>to <span class="t">prevention</span>.</h1><p data-t="b" style="font-size:23px;color:var(--mut);margin-top:20px">An operating plan for Diamond Success customers<br><b style="color:var(--ink)">Madhu Poonacha</b></p>
+<div class="grid g3" data-t="c" style="margin-top:44px">${card('<span class="big">20+ yrs</span>','<p>Technical support, customer experience and service operations leadership</p>')}${card('<span class="big">70+</span>','<p>Person global team led at Zenoti</p>')}${card('<span class="big">~$22M</span>','<p>ARR portfolio</p>')}</div></div>`,
+st:[['a','The one idea to remember.','Success is measured by disruptions that never happen.'],['b','Who this is for.','Built around Diamond customers and the SAM team that advises them.'],['c','The scale behind the plan.','I have run global support and customer experience at size.']]},
+{k:'The mandate',h:'What success looks like, in your numbers',body:`<div class="grid g4" data-t="a">${[['≥15%','Fewer escalations, QoQ'],['≥10%','Faster mean resolution, QoQ'],['≥95%','Health evaluations on time'],['≥90%','Diamond accounts on N or N-1']].map(x=>card(`<span class="big">${x[0]}</span>`,`<p>${x[1]}</p>`)).join('')}</div>
+<div class="grid g4" data-t="b" style="margin-top:16px">${[['≥90%','Executive touchpoint coverage'],['≥95%','Jira documentation compliance'],['≥95%','SAMs L100 and L200 certified'],['≥90%','SAMs rated 4.5 or higher']].map(x=>card(`<span class="big t">${x[0]}</span>`,`<p>${x[1]}</p>`)).join('')}</div>
+<div class="c" data-t="c" style="margin-top:20px"><h3>First move: baseline before promising</h3><p>Agree definitions and starting values. Held for four quarters, 15% QoQ is about 48% fewer escalations, and 10% QoQ about 34% faster resolution.</p></div>`,
+st:[['a','Customer outcomes.','Stability, speed and currency are what Diamond customers feel.'],['b','Team outcomes.','The customer numbers depend on coverage, discipline and skill.'],['c','The compounding effect.','These are ambitious. I will commit to them against an agreed baseline.']]},
+{k:'Operating model',h:'One closed loop, not five separate projects',body:`<div class="flow" style="margin-top:36px">${[['1 · Sense','Tickets, platform logs, monitoring alerts, planned customer changes'],['2 · Score','A risk level per account, with a named owner'],['3 · Prevent','Health checks, playbooks, upgrade readiness'],['4 · Respond','Clear incident command for Sev 1 and 2'],['5 · Learn','RCA actions and themes feed Product and playbooks']].map((x,i)=>`<div class="step" data-t="s${i}" style="min-height:190px"><b class="${['v','a','t','r','v'][i]}">${x[0]}</b><span>${x[1]}</span></div>`).join('<div class="arr">→</div>')}</div>
+<div class="c" data-t="z" style="margin-top:26px;text-align:center;border-style:dashed"><h3>↺ Every incident makes the next one less likely</h3><p>Guiding rule: Do No Harm. Customer stability comes before speed of change.</p></div>`,
+st:[['s0','Signals first.','Risk should be visible before the customer raises a ticket.'],['s2','Where the SAM spends time.','Prevention is planned work with its own protected hours.'],['z','The loop closes.','Learning is built into the system, not left to memory.']]},
+{k:'Pillar 1 · Proactive health',h:'Know every Diamond account before it hurts',body:`<div class="grid g2"><div class="c" data-t="a"><h3>Account blueprint</h3><ul><li>Solution architecture and integrations</li><li>Custom JARs and customizations</li><li>Key stakeholders and executive sponsor</li><li>Open risks, owners and dates</li></ul></div>
+<div class="c" data-t="b"><h3>Risk board <span class="tag">illustrative data</span></h3><table><tr><th>Account</th><th>Risk</th><th>Driver</th></tr><tr><td>Account A</td><td class="r">● High</td><td>Connector change due</td></tr><tr><td>Account B</td><td class="a">● Watch</td><td>Repeat Sev 2 theme</td></tr><tr><td>Account C</td><td class="t">● Stable</td><td>Current, tested</td></tr></table></div></div>
+<div class="c" data-t="c" style="margin-top:16px"><h3>Cadence set by risk</h3><p><b class="r">High:</b> weekly review and action plan &nbsp; <b class="a">Watch:</b> fortnightly &nbsp; <b class="t">Stable:</b> monthly health check, quarterly business review</p></div>`,
+st:[['a','One source of truth per account.','Any SAM can step in without asking the customer to repeat it.'],['b','Risk ranked, with a reason.','Attention goes where disruption is most likely.'],['c','Effort follows risk.','White-glove does not mean the same meeting for everyone.']]},
+{k:'Pillar 2 · Thematic problem analysis',h:'Fix the pattern, not just the ticket',body:`<div style="display:flex;flex-direction:column;gap:10px;align-items:center">${[['Sev 1, 2 and 3 tickets, platform logs, alerts',100],['Clustered into recurring themes',78],['Top five, ranked by customers affected and severity',58]].map((x,i)=>`<div class="step" data-t="f${i}" style="flex:none;width:${x[1]}%;text-align:center"><b>${x[0]}</b></div>`).join('')}</div>
+<div class="grid g3" data-t="d" style="margin-top:18px">${card('Monthly review','<p>Support, Product and Engineering agree an owner and target release for each theme.</p>')}${card('Ideas advocacy','<p>Diamond enhancement requests are sponsored with evidence of impact.</p>')}${card('Proof of closure','<p>A theme closes only when repeat tickets fall.</p>')}</div>`,
+st:[['f0','Wide intake.','Patterns hide across accounts that are each handled alone.'],['f2','A short, ranked list.','Engineering gets priorities it can act on.'],['d','Accountability.','Shipping a fix is not the finish. Fewer repeats is.']]},
+{k:'Pillar 3 · Version governance',h:'Release readiness built for a SaaS platform',body:`<div class="flow" style="margin-top:20px">${[['Impact review','What changes for this account: integrations, custom JARs, customizations'],['Test','Regression tests and customer sign-off in non-production'],['Window','Booked update slot, rollback and contacts agreed'],['Hypercare','Short watch period, sized to account risk']].map((x,i)=>`<div class="step" data-t="s${i}" style="min-height:170px"><b class="t">${x[0]}</b><span>${x[1]}</span></div>`).join('<div class="arr">→</div>')}</div>
+<div class="grid g2" style="margin-top:22px">${card('The target','<p><span class="big">≥90%</span><br>of Diamond accounts on a current supported release (N or N-1)</p>','g')}${card('The blocker list','<p>Every account behind target gets a named reason, owner and date. Executive sponsors help clear the stuck ones.</p>','h')}</div>`,
+st:[['s0','Start with impact.','Customers delay what they cannot predict.'],['s1','Test before production.','This is where Do No Harm becomes real.'],['h','Nothing drifts silently.','Each lagging account has a plan to get current.']]},
+{k:'Pillar 4 · Incident command',h:'Calm, clear command when identity is down',body:`<div class="flow">${[['0 to 30 min','Acknowledge, assign, open the war room'],['First hour','Contain impact, send first executive update'],['Workaround or fix','4-hour goal once reproducible or defect identified'],['Open past 4 hours','Engage the Technical Excellence Center'],['After recovery','RCA, actions with owners, playbook updated']].map((x,i)=>`<div class="step" data-t="s${i}" style="min-height:150px"><b class="${i<4?'r':'t'}">${x[0]}</b><span>${x[1]}</span></div>`).join('<div class="arr">→</div>')}</div>
+<div class="grid g2" style="margin-top:22px">${card('One commander, clear lanes','<p>Cloud Ops and Engineering restore the platform. The customer and integrator own their configurations. The commander keeps both moving.</p>','l')}${card('Executive update format','<p>What is affected · What we know · What we are doing · Next update time</p>','u')}</div>`,
+st:[['s0','Speed of ownership.','Diamond Sev 1 carries a 30-minute response goal.'],['l','No gaps between teams.','Shared responsibility is handled openly, never used as a deflection.'],['u','What a CISO hears.','Facts, actions and a time, in plain language.']]},
+{k:'One Diamond team',h:'Clear roles, one experience for the customer',body:`<div class="grid g3">${card('<span class="a">SAM</span>','<p>Operational health, risk, account knowledge, critical-issue engagement</p>','a')}${card('CSM','<p>Success plan, business reviews, adoption</p>','b')}${card('Designated Support Engineer','<p>Hands-on case ownership and troubleshooting</p>','b2')}${card('Technical Excellence Center','<p>Deep module experts for hard problems</p>')}${card('Executive Sponsor','<p>Leadership alignment and unblocking</p>')}${card('System integrator partners','<p>Implementation and customer-specific configuration</p>','s')}</div>
+<div class="c" data-t="q" style="margin-top:16px"><h3>Joint QBR and a written responsibility matrix</h3><p>CSM and SAM present one story: outcomes, health, risks, next actions. <span class="tag">proposed split</span></p></div>`,
+st:[['a','The SAM lane.','Proactive advisor, not a second ticket queue.'],['s','Partners inside the plan.','Integrators join risk reviews before an incident, not only during one.'],['q','One voice to the executive.','The customer never has to coordinate our teams.']]},
+{k:'Pillar 5 · Team and rigor',h:'Build SAMs that customers ask for by name',body:`<div class="grid g3">${card('Coach','<ul><li>Fortnightly one-to-ones</li><li>Live review of QBRs and incidents</li><li>Growth path for each SAM</li></ul>','a')}${card('Certify','<ul><li>Skills matrix by module</li><li>L100 and L200 plan with dates</li><li>Backup cover for every account</li></ul>','b')}${card('Inspect','<ul><li>Automated Jira hygiene checks</li><li>Peer review of RCAs</li><li>Account load balanced by risk</li></ul>','c')}</div>
+<div class="c" data-t="d" style="margin-top:20px"><h3>One scorecard, reviewed monthly</h3>${[['Documentation compliance',95,'var(--teal)'],['Certification',95,'var(--vio)'],['SAMs rated 4.5+',90,'var(--amb)']].map(x=>`<p style="margin:8px 0 4px">${x[0]} · target ≥${x[1]}%</p><div class="bar"><i style="width:${x[1]}%;background:${x[2]}"></i></div>`).join('')}</div>`,
+st:[['a','People first.','Effectiveness grows through coaching, not reporting alone.'],['c','Discipline without drag.','Automation checks the basics so reviews can focus on judgement.'],['d','Visible targets.','Every SAM knows what good looks like.']]},
+{k:'Value and AI',h:'Show the value. Use AI with guardrails.',body:`<div class="grid g2"><div class="c" data-t="a"><h3>Value report per Diamond account</h3><ul><li>Risks found and closed before impact</li><li>Escalation and resolution trend</li><li>Release currency</li><li>Next quarter's risks and asks</li></ul></div>
+<div class="c" data-t="b"><h3>AI as the SAM co-pilot</h3><ul><li>Summarises case history and drafts notes</li><li>Groups similar tickets into candidate themes</li><li>Suggests likely causes and playbook steps</li></ul></div></div>
+<div class="c" data-t="c" style="margin-top:18px;border-color:var(--red)"><h3 class="r">Guardrails</h3><p>A human approves any production change · Identity data is minimised and access-controlled · AI output is verified before a customer sees it</p></div>`,
+st:[['a','Prevention made visible.','Customers renew what they can see working.'],['b','Time returned to advisory.','Less typing, more architecture conversations.'],['c','Trust is the product.','An identity security company needs AI that is safe by design.']]},
+{k:'Execution',h:'The first 90 days',body:`<div class="grid g3">${card('<span class="v">Days 1–30 · Listen</span>','<ul><li>Meet every SAM and key partners</li><li>Baseline all eight metrics</li><li>Review the riskiest accounts</li><li>Learn the platform and incident history</li></ul>','a',)}${card('<span class="a">Days 31–60 · Build</span>','<ul><li>Account blueprints and risk scoring</li><li>Sev 1/2 command playbook</li><li>Release readiness gate</li><li>Jira quality standard</li></ul>','b')}${card('<span class="t">Days 61–90 · Prove</span>','<ul><li>First thematic review with Engineering</li><li>First joint value reviews</li><li>Publish scorecard and early trends</li><li>Agree next-quarter targets</li></ul>','c')}</div>
+<div class="c" data-t="d" style="margin-top:20px"><h3>Also covered by playbooks</h3><p>Onboarding · Release upgrades · Disaster recovery · Performance tuning · Sev 1/2/3 mitigation</p></div>`,
+st:[['a','Listen before changing.','I will test my assumptions against your data.'],['b','Build the minimum system.','Start with the riskiest accounts, then scale.'],['c','Evidence by day 90.','Early proof, with honest trends and next steps.']]},
+{k:'Close',h:'Let us pressure-test it together',body:`<div class="c" data-t="a" style="padding:28px"><h3 style="font-size:26px">Support operations at scale, turned into prevention for every Diamond account.</h3><p style="font-size:18px">Risk-based cadences · Theme-to-fix loop · SaaS release readiness · Calm incident command · A coached team</p></div>
+<h3 style="margin:28px 0 12px">Three questions for you</h3><div class="grid g3">${card('Baseline','<p>Where do escalations and resolution time stand today, and how are they defined?</p>','q1')}${card('Friction','<p>What do Diamond executives raise most often?</p>','q2')}${card('Success','<p>What would make you say in six months that this hire worked?</p>','q3')}</div>`,
+st:[['a','The plan in one line.','Prevent, learn, and prove value.'],['q1','A conversation, not a pitch.','Good targets start from shared facts.'],['q3','Over to you.','I want to build against your definition of success.']]}
+];
+const $=s=>document.querySelector(s),stage=$('#stage');
+stage.innerHTML=S.map(s=>`<section class="slide"><div class="k">${s.k}</div>${s.h?`<h2>${s.h}</h2>`:''}${s.body}</section>`).join('')+`<div id="torch"><div id="pin"></div></div><div id="cap"><div id="see"><small>🔦 LOOK HERE</small><div></div></div><div id="say"><small>WHAT IT MEANS</small><div></div></div></div>`;
+const slides=[...document.querySelectorAll('.slide')],torch=$('#torch');
+let i=0,j=-1,playing=true,torchOn=true,voice=false,el=0,last=null,spoken=true;
+$('#dots').innerHTML=S.map((_,n)=>`<button aria-label="Slide ${n+1}" data-n="${n}"></button>`).join('');
+const dur=()=>j<0?2600:Math.max(5200,(S[i].st[j][1]+' '+S[i].st[j][2]).split(' ').length*380+2200);
+function fit(){const v=$('#view');stage.style.transform=`translate(-50%,-50%) scale(${Math.min(v.clientWidth/1280,v.clientHeight/720)})`}
+function show(){
+ slides.forEach((s,n)=>s.classList.toggle('on',n===i));
+ document.querySelectorAll('#dots button').forEach((d,n)=>d.classList.toggle('on',n===i));
+ const st=j<0?null:S[i].st[j];
+ const see=st?st[1]:(S[i].h||'Opening'),say=st?st[2]:`Slide ${i+1} of ${S.length}`;
+ $('#see div').textContent=see;$('#say div').textContent=say;
+ $('#mcap').innerHTML=`<b class="a">🔦 LOOK HERE</b>${see}<b class="t">WHAT IT MEANS</b>${say}`;
+ if(st&&torchOn){const t=slides[i].querySelector(`[data-t="${st[0]}"]`);
+  let x=0,y=0,n=t;while(n&&n!==slides[i]){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}
+  Object.assign(torch.style,{left:x-8+'px',top:y-8+'px',width:t.offsetWidth+16+'px',height:t.offsetHeight+16+'px'});
+  $('#pin').textContent=j+1;torch.classList.add('on')}else torch.classList.remove('on');
+ el=0;speak(st?see+' '+say:'')
+}
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();spoken=true;
+ if(voice&&playing&&t){spoken=false;const u=new SpeechSynthesisUtterance(t);u.rate=+$('#spd').value;u.onend=u.onerror=()=>{if(u===cur)spoken=true};cur=u;speechSynthesis.speak(u)}}
+let cur=null;
+function go(n){i=(n+S.length)%S.length;j=-1;show()}
+function step(){if(j<S[i].st.length-1){j++;show()}else if(i<S.length-1)go(i+1);else setPlay(false)}
+function setPlay(p){playing=p;$('#play').textContent=p?'❚❚ Pause':'▶ Play';if(!p&&'speechSynthesis'in window){speechSynthesis.cancel();spoken=true}}
+function toggle(){if(!playing&&i===S.length-1&&j===S[i].st.length-1){setPlay(true);go(0)}else{setPlay(!playing);if(playing)show()}}
+function tick(ts){const d=last===null?0:Math.min(ts-last,100);last=ts;
+ if(playing){el+=d*+$('#spd').value;const limit=dur();if(el>=limit&&(spoken||el>limit*2.5))step()}
+ $('#prog i').style.width=((i+(j+1+Math.min(el/dur(),1))/(S[i].st.length+1))/S.length*100)+'%';requestAnimationFrame(tick)}
+$('#play').onclick=toggle;$('#next').onclick=()=>go(i+1);$('#prev').onclick=()=>go(i-1);
+$('#dots').onclick=e=>{if(e.target.dataset.n)go(+e.target.dataset.n)};
+$('#voice').onclick=e=>{voice=!voice;e.target.textContent=voice?'🔊 Voice on':'🔇 Voice off';show()};
+$('#torchbtn').onclick=e=>{torchOn=!torchOn;e.target.textContent=torchOn?'🔦 Torch on':'🔦 Torch off';show()};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+addEventListener('resize',()=>{fit();show()});
+fit();show();requestAnimationFrame(tick);
+window.demo={set(a,b){setPlay(false);i=a;j=b;show()},S};
+</script></body></html>
